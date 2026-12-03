@@ -25,5 +25,16 @@ update:
 api:
   encryption:
     key: !secret home_assistant_api_encryption_key
+  # Raw IR passthrough for HA: esphome.master_bath_remote_send_raw_command
+  # with a list of timings (µs, mark+/space-).
+  actions:
+    - action: send_raw_command
+      variables:
+        command: int[]
+      then:
+        - remote_transmitter.transmit_raw:
+            transmitter_id: ir_transmitter
+            carrier_frequency: 38kHz
+            code: !lambda 'return command;'
 
 wifi: !include common/wifi.yaml
